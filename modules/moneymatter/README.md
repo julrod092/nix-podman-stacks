@@ -26,5 +26,5 @@ Personal finance and budgeting app (self-hostable, AGPL-3.0)
 
 - Containers: frontend (Traefik-routed), backend, Postgres, Redis and a currency-rates service. Only the frontend is exposed. The frontend proxies `/api/` to the backend.
 - Generate the three secrets with `openssl rand -base64 32`.
-- OIDC: members of the `moneymatter_user` LLDAP group can log in. Account linking by email stays off.
+- OIDC: members of the `moneymatter_user` LLDAP group can log in. Account linking by email is off by default; set `oidc.trustEmail = true` only when the identity provider verifies emails (Authelia does).
 - Signups are not capped by this module. Set `SYSTEM_MAX_SIGNUPS_ALLOWED` yourself if you want a cap.
