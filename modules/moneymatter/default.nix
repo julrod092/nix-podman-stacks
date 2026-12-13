@@ -49,6 +49,15 @@ in {
       type = lib.types.path;
       description = "File containing the PostgreSQL password for MoneyMatter.";
     };
+    adminUsers = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      example = ["julrod"];
+      description = ''
+        MoneyMatter usernames that get the Admin tab (`ADMIN_USERS`). In the self-hosted build this tab
+        only handles security price uploads; it does not manage other users.
+      '';
+    };
     oidc = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -159,6 +168,9 @@ in {
             APPLICATION_JWT_SECRET.fromFile = cfg.jwtSecretFile;
             APP_SESSION_ID_SECRET.fromFile = cfg.sessionIdSecretFile;
             BETTER_AUTH_SECRET.fromFile = cfg.betterAuthSecretFile;
+          }
+          // lib.optionalAttrs (cfg.adminUsers != []) {
+            ADMIN_USERS = lib.concatStringsSep "," cfg.adminUsers;
           }
           // lib.optionalAttrs cfg.oidc.enable {
             OIDC_ISSUER = config.nps.containers.authelia.traefik.serviceUrl;
