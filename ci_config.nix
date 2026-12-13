@@ -24,6 +24,19 @@ in {
     defaultTz = "Europe/Berlin";
 
     stacks = {
+      moneymatter = {
+        enable = true;
+        jwtSecretFile = dummySecretFile;
+        sessionIdSecretFile = dummySecretFile;
+        betterAuthSecretFile = dummySecretFile;
+        db.passwordFile = dummySecretFile;
+        oidc = {
+          enable = true;
+          clientSecretHash = dummyClientSecretHash;
+          clientSecretFile = dummySecretFile;
+        };
+      };
+
       adguard.enable = true;
 
       agentgateway = {

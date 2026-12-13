@@ -46,6 +46,7 @@ let
     hortusfox = ./hortusfox;
     immich = ./immich;
     it-tools = ./it-tools;
+    job-ops = ./job-ops;
     jotty = ./jotty;
     kaneo = ./kaneo;
     karakeep = ./karakeep;
@@ -58,6 +59,7 @@ let
     mealie = ./mealie;
     memos = ./memos;
     microbin = ./microbin;
+    moneymatter = ./moneymatter;
     monitoring = ./monitoring;
     n8n = ./n8n;
     navidrome = ./navidrome;
