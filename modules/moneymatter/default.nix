@@ -57,8 +57,7 @@ in {
           Whether to enable OpenID Connect login with Authelia. This registers an OIDC client in Authelia
           and sets `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` and `OIDC_PROVIDER_NAME`.
 
-          Account linking by email (`OIDC_TRUST_EMAIL`) stays off. Enabling it allows account takeover
-          unless users cannot set an arbitrary verified email.
+          Account linking by email is controlled by `oidc.trustEmail`, which is off by default.
 
           For details, see:
 
@@ -68,6 +67,15 @@ in {
       };
       clientSecretFile = (import ../authelia/options.nix lib).clientSecretFile;
       clientSecretHash = (import ../authelia/options.nix lib).derivableClientSecretHash cfg.oidc.clientSecretFile;
+      trustEmail = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = ''
+          Whether OIDC logins link to an existing MoneyMatter account with the same email (`OIDC_TRUST_EMAIL`).
+          Only enable this when the identity provider verifies emails, as Authelia does for its own users.
+          Otherwise a user who can set an arbitrary email could take over an existing account.
+        '';
+      };
       userGroup = lib.mkOption {
         type = lib.types.str;
         default = "${name}_user";
@@ -157,6 +165,7 @@ in {
             OIDC_CLIENT_ID = name;
             OIDC_CLIENT_SECRET.fromFile = cfg.oidc.clientSecretFile;
             OIDC_PROVIDER_NAME = "Authelia";
+            OIDC_TRUST_EMAIL = cfg.oidc.trustEmail;
           };
         wantsContainer =
           ["${name}-db" "${name}-redis" "currency-rates-api"]
