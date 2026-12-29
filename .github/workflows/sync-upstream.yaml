@@ -1,0 +1,94 @@
+name: "Sync upstream"
+
+# Fork-only workflow (lives on the fork's default branch, feature/personal-stack):
+#   1. Mirrors Tarow/nix-podman-stacks `main` into the fork's `main`
+#   2. Rebases the personal commits (everything on this branch that is not on `main`)
+#      onto the new upstream `main`
+#
+# Requires the secret SYNC_TOKEN: a fine-grained PAT (or App token) for this repository with
+# `Contents: write`, `Workflows: write` and `Issues: write`. The default GITHUB_TOKEN cannot push
+# commits that touch .github/workflows, which upstream regularly does.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: Tarow/nix-podman-stacks
+  PERSONAL_BRANCH: feature/personal-stack
+  MIRROR_BRANCH: main
+
+jobs:
+  sync:
+    # Never run on the upstream repository itself
+    if: github.repository != 'Tarow/nix-podman-stacks'
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout personal branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.PERSONAL_BRANCH }}
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN }}
+
+      - name: Fetch upstream
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream "https://github.com/${UPSTREAM_REPO}.git"
+          git fetch upstream "${MIRROR_BRANCH}"
+          git fetch origin "${MIRROR_BRANCH}"
+
+      - name: Check for changes
+        id: check
+        run: |
+          if [ "$(git rev-parse "upstream/${MIRROR_BRANCH}")" = "$(git rev-parse "origin/${MIRROR_BRANCH}")" ]; then
+            echo "Fork ${MIRROR_BRANCH} already matches upstream, nothing to do."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebase personal commits onto upstream
+        id: rebase
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          # Only replay commits that are not on the old mirror (the personal ones).
+          if ! git rebase --onto "upstream/${MIRROR_BRANCH}" "origin/${MIRROR_BRANCH}"; then
+            git rebase --abort || true
+            echo "conflict=true" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+      - name: Push mirror and personal branch
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          # Atomic: either both refs move or neither does.
+          git push --atomic \
+            --force-with-lease="${MIRROR_BRANCH}:$(git rev-parse "origin/${MIRROR_BRANCH}")" \
+            --force-with-lease="${PERSONAL_BRANCH}:$(git rev-parse "origin/${PERSONAL_BRANCH}")" \
+            origin \
+            "upstream/${MIRROR_BRANCH}:refs/heads/${MIRROR_BRANCH}" \
+            "HEAD:refs/heads/${PERSONAL_BRANCH}"
+
+      - name: Report rebase conflict
+        if: failure() && steps.rebase.outputs.conflict == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          title="Upstream sync: rebase conflict"
+          body="Rebasing \`${PERSONAL_BRANCH}\` onto \`${UPSTREAM_REPO}@${MIRROR_BRANCH}\` failed. Nothing was pushed. Rebase manually: \`git fetch upstream && git rebase --onto upstream/${MIRROR_BRANCH} origin/${MIRROR_BRANCH}\`. Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          existing="$(gh issue list --state open --search "\"${title}\" in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
