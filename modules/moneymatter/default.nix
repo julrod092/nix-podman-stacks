@@ -11,6 +11,7 @@
   description = "Personal finance";
   displayName = "MoneyMatter";
 
+  frontendPort = 8082;
   backendPort = 8081;
   backendUrl = "http://${name}-api:${toString backendPort}";
 in {
@@ -131,12 +132,12 @@ in {
         extraEnv = {
           IS_SELF_HOST = true;
           SKIP_LANDING = true;
-          LISTEN_PORT = 80;
+          LISTEN_PORT = frontendPort;
           BACKEND_URL = backendUrl;
         };
         wantsContainer = ["${name}-api"];
         stack = name;
-        port = 80;
+        port = frontendPort;
         traefik.name = name;
         dashboard = {
           inherit category description;
@@ -205,6 +206,7 @@ in {
       # Currency exchange rates. Internal only.
       "currency-rates-api" = {
         image = "docker.io/letehaha/currency-rates-api:v0.2.2";
+        user = "${toString config.nps.defaultUid}:${toString config.nps.defaultGid}";
         volumeMap.data = "${storage}/currency-rates:/app/data";
         extraEnv = {
           DATABASE_URL = "sqlite:/app/data/currency_rates.db?mode=rwc";
