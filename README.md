@@ -3,16 +3,18 @@
 </p>
 <p align="center">
    <a href="https://builtwithnix.org"><img src="https://img.shields.io/static/v1?logo=nixos&logoColor=white&label=&message=Built%20with%20Nix&color=41439a" alt="built with nix"></a>
-   <img src="https://github.com/tarow/nix-podman-stacks/actions/workflows/build.yaml/badge.svg" alt="Build"/>
+   <img src="https://github.com/julrod092/nix-podman-stacks/actions/workflows/build.yaml/badge.svg" alt="Build"/>
    <a href="https://renovatebot.com">
    <img src="https://img.shields.io/badge/renovate-enabled-brightgreen.svg" alt="Renovate"/></a>
-   <a href="https://tarow.github.io/nix-podman-stacks/docs">
+   <a href="https://julrod092.github.io/nix-podman-stacks/docs">
    <img src="https://img.shields.io/static/v1?logo=mdbook&label=&message=Docs&color=grey" alt="📘 Docs"/></a>
-   <a href="https://tarow.github.io/nix-podman-stacks/search">
+   <a href="https://julrod092.github.io/nix-podman-stacks/search">
    <img src="https://img.shields.io/static/v1?logo=searxng&label=&message=Option%20Search&color=grey" alt="🔍 Option Search"/></a>
 </p>
 
 # Nix Podman Stacks
+
+> **Personal fork** of [Tarow/nix-podman-stacks](https://github.com/Tarow/nix-podman-stacks) with extra stacks (MoneyMatter, JobOps). It is kept in sync with upstream automatically and is not intended to be merged back. Docs: <https://julrod092.github.io/nix-podman-stacks/docs> · Option search: <https://julrod092.github.io/nix-podman-stacks/search>
 
 <p align="center">
 <img src="./images/homepage.png" alt="preview">
@@ -61,9 +63,9 @@ Services will be automatially added to Homepage and are available via the Traefi
 
 ## 📔 Option Documentation
 
-Refer to the [documentation](https://tarow.github.io/nix-podman-stacks/docs) to get a started and see a list of available options.
+Refer to the [documentation](https://julrod092.github.io/nix-podman-stacks/docs) to get a started and see a list of available options.
 
-There is also an [Option Search](https://tarow.github.io/nix-podman-stacks/search) to easily explore existing options.
+There is also an [Option Search](https://julrod092.github.io/nix-podman-stacks/search) to easily explore existing options.
 
 ## 📦 Available Stacks
 
@@ -129,7 +131,7 @@ There is also an [Option Search](https://tarow.github.io/nix-podman-stacks/searc
 - <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mealie.svg" style="width:1em;height:1em;" /> [Mealie](https://tarow.github.io/nix-podman-stacks/docs/stacks/mealie.html)
 - <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/memos.webp" style="width:1em;height:1em;" /> [Memos](https://tarow.github.io/nix-podman-stacks/docs/stacks/memos.html)
 - <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/microbin.png" style="width:1em;height:1em;" /> [MicroBin](https://tarow.github.io/nix-podman-stacks/docs/stacks/microbin.html)
-- <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/webp/moneymatter.webp" style="width:1em;height:1em;" /> [MoneyMatter](https://tarow.github.io/nix-podman-stacks/docs/stacks/moneymatter.html)
+- <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/webp/moneymatter.webp" style="width:1em;height:1em;" /> [MoneyMatter](https://julrod092.github.io/nix-podman-stacks/docs/stacks/moneymatter.html)
 - 🔍 [Monitoring](https://tarow.github.io/nix-podman-stacks/docs/stacks/monitoring.html)
   - <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/alloy.svg" style="width:1em;height:1em;" /> Alloy
   - <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/grafana.svg" style="width:1em;height:1em;" /> Grafana
@@ -197,7 +199,7 @@ There is also an [Option Search](https://tarow.github.io/nix-podman-stacks/searc
 - <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/wireguard.svg" style="width:1em;height:1em;" /> [wg-portal](https://tarow.github.io/nix-podman-stacks/docs/stacks/wg-portal.html)
 - <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/windshift.svg" style="width:1em;height:1em;" /> [Windshift](https://tarow.github.io/nix-podman-stacks/docs/stacks/windshift.html)
 - <img src="https://repository-images.githubusercontent.com/16027367/5e148d00-d9f9-11e9-8fa7-04b02283d9af" style="width:1em;height:1em;" /> [Yopass](https://tarow.github.io/nix-podman-stacks/docs/stacks/yopass.html)
-- <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/job-ops.svg" style="width:1em;height:1em;" /> [JobOps](https://tarow.github.io/nix-podman-stacks/docs/stacks/job-ops.html)
+- <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/job-ops.svg" style="width:1em;height:1em;" /> [JobOps](https://julrod092.github.io/nix-podman-stacks/docs/stacks/job-ops.html)
 
 ## 💡 Missing a Stack / Option / Integration ?
 

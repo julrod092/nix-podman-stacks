@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/personal-stack
   pull_request:
 
 jobs:
@@ -99,7 +100,7 @@ jobs:
     concurrency:
       group: pages-${{ github.ref }}
       cancel-in-progress: true
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/personal-stack'
     permissions:
       pages: write
       id-token: write
