@@ -74,6 +74,7 @@ let
     pangolin-newt = ./pangolin-newt;
     paperless = ./paperless;
     papra = ./papra;
+    penpot = ./penpot;
     pinepods = ./pinepods;
     prowlarr = ./prowlarr;
     qbittorrent = ./qbittorrent;
